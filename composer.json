@@ -4,7 +4,7 @@
     "keywords": ["symfony", "bundle", "google", "oauth2", "openid-connect", "login"],
     "homepage": "https://github.com/stijnhau/google-auth-bundle",
     "type": "symfony-bundle",
-    "license": "proprietary",
+    "license": "MIT",
     "require": {
         "php": ">=8.4",
         "psr/log": "^3.0",
