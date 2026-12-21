@@ -1,6 +1,6 @@
 # stijnhau/google-auth-bundle
 
-Private. "Sign in with Google" for Symfony apps, shared by CityWars and
+"Sign in with Google" for Symfony apps, shared by CityWars and
 Crime-Life: the OAuth2/OpenID Connect round trip, signing in (the linked
 account, else the unlinked account with the same verified address, else a
 new account) and linking a Google account to the account that is signed in.
@@ -24,19 +24,9 @@ else, and replaces the user's own earlier one.
 
 ## Install
 
-The repository is private, so Composer needs it as a VCS repository and a
-GitHub token that can read it:
-
-```json
-"repositories": [{ "type": "vcs", "url": "https://github.com/stijnhau/google-auth-bundle.git" }]
-```
-
 ```sh
-export COMPOSER_AUTH='{"github-oauth":{"github.com":"<token>"}}'
 composer require stijnhau/google-auth-bundle
 ```
-
-A fine-grained token with read access to this repository's contents is enough.
 
 ```php
 // config/bundles.php
