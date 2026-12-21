@@ -1,7 +1,7 @@
 # stijnhau/google-auth-bundle
 
-"Sign in with Google" for Symfony apps, shared by CityWars and
-Crime-Life: the OAuth2/OpenID Connect round trip, signing in (the linked
+"Sign in with Google" for Symfony apps, shared by CityWars, Crime-Life and
+F1Manager: the OAuth2/OpenID Connect round trip, signing in (the linked
 account, else the unlinked account with the same verified address, else a
 new account) and linking a Google account to the account that is signed in.
 How users are stored, created and linked stays in the app.
