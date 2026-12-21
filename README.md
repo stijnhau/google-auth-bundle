@@ -69,6 +69,7 @@ The three routes must be reachable without being signed in (`PUBLIC_ACCESS`).
 ```php
 class User implements GoogleAccountUserInterface { public function getGoogleId(): ?string { ... } }
 
+#[AsAlias(GoogleAccountProviderInterface::class)]
 final class GoogleAccounts implements GoogleAccountProviderInterface
 {
     public function findByGoogleId(string $googleId): ?GoogleAccountUserInterface { ... }

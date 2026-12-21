@@ -10,12 +10,15 @@ use Twig\TwigFunction;
 
 final class GoogleAuthExtension extends AbstractExtension
 {
-    public function __construct(private readonly GoogleOAuthClientInterface $client)
+    /**
+     * @param \Closure(): GoogleOAuthClientInterface $client
+     */
+    public function __construct(private readonly \Closure $client)
     {
     }
 
     public function getFunctions(): array
     {
-        return [new TwigFunction('google_auth_enabled', $this->client->isConfigured(...))];
+        return [new TwigFunction('google_auth_enabled', fn (): bool => ($this->client)()->isConfigured())];
     }
 }

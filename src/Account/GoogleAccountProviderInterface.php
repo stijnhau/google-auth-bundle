@@ -9,9 +9,8 @@ use Symfony\Component\HttpFoundation\Request;
 
 /**
  * What the app implements: how to find, link and create its users. The
- * bundle decides when (GoogleAccountLinker), the app decides how. A single
- * implementation in an autowired namespace is aliased automatically;
- * otherwise use #[AsAlias(GoogleAccountProviderInterface::class)].
+ * bundle decides when (GoogleAccountLinker), the app decides how. Register
+ * it with #[AsAlias(GoogleAccountProviderInterface::class)].
  */
 interface GoogleAccountProviderInterface
 {

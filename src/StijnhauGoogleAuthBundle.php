@@ -17,6 +17,7 @@ use Symfony\Component\HttpKernel\Bundle\AbstractBundle;
 use Twig\Environment;
 
 use function Symfony\Component\DependencyInjection\Loader\Configurator\service;
+use function Symfony\Component\DependencyInjection\Loader\Configurator\service_closure;
 
 /**
  * stijnhau_google_auth:
@@ -70,8 +71,8 @@ final class StijnhauGoogleAuthBundle extends AbstractBundle
                 service('logger')->nullOnInvalid(),
             ])
             ->tag('monolog.logger', ['channel' => 'security']);
-        // Public so a test can swap in Test\FakeGoogleOAuthClient.
-        $services->alias(GoogleOAuthClientInterface::class, GoogleOAuthClient::class)->public();
+        // A test swaps in Test\FakeGoogleOAuthClient before anything uses the real one.
+        $services->alias(GoogleOAuthClientInterface::class, GoogleOAuthClient::class);
 
         $services->set(GoogleAccountLinker::class)
             ->args([service(GoogleAccountProviderInterface::class), $config['email_trust']])
@@ -96,7 +97,9 @@ final class StijnhauGoogleAuthBundle extends AbstractBundle
 
         if (class_exists(Environment::class)) {
             $services->set(GoogleAuthExtension::class)
-                ->args([service(GoogleOAuthClientInterface::class)])
+                // A closure: rendering a page must not build the client, or a test
+                // could no longer swap in the fake after its first request.
+                ->args([service_closure(GoogleOAuthClientInterface::class)])
                 ->tag('twig.extension');
         }
     }
