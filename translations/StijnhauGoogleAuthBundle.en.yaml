@@ -1,0 +1,8 @@
+stijnhau_google_auth:
+    linked: Your Google account has been linked.
+    not_configured: Google sign-in isn't available right now.
+    failed: Something went wrong signing in with Google. Please try again.
+    email_not_verified: "That Google account's email address isn't verified."
+    must_be_logged_in: You need to be logged in to link a Google account.
+    already_linked_elsewhere: That Google account is already linked to a different account.
+    email_linked_to_other_google_account: The account with this email address is already linked to another Google account.

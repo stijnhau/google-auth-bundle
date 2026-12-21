@@ -1,0 +1,8 @@
+stijnhau_google_auth:
+    linked: Votre compte Google a été lié.
+    not_configured: "La connexion avec Google n'est pas disponible pour le moment."
+    failed: "Une erreur s'est produite lors de la connexion avec Google. Veuillez réessayer."
+    email_not_verified: "L'adresse e-mail de ce compte Google n'est pas vérifiée."
+    must_be_logged_in: Vous devez être connecté pour lier un compte Google.
+    already_linked_elsewhere: Ce compte Google est déjà lié à un autre compte.
+    email_linked_to_other_google_account: Le compte avec cette adresse e-mail est déjà lié à un autre compte Google.

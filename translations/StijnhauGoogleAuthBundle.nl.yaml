@@ -1,0 +1,8 @@
+stijnhau_google_auth:
+    linked: Je Google-account is gekoppeld.
+    not_configured: Inloggen met Google is momenteel niet beschikbaar.
+    failed: Er ging iets mis bij het inloggen met Google. Probeer het opnieuw.
+    email_not_verified: Het e-mailadres van dat Google-account is niet geverifieerd.
+    must_be_logged_in: Je moet ingelogd zijn om een Google-account te koppelen.
+    already_linked_elsewhere: Dat Google-account is al gekoppeld aan een ander account.
+    email_linked_to_other_google_account: Het account met dit e-mailadres is al gekoppeld aan een ander Google-account.
