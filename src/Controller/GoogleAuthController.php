@@ -8,6 +8,7 @@ use Stijnhau\GoogleAuthBundle\Account\GoogleAccountLinker;
 use Stijnhau\GoogleAuthBundle\Account\GoogleAccountUserInterface;
 use Stijnhau\GoogleAuthBundle\Exception\GoogleAccountException;
 use Stijnhau\GoogleAuthBundle\Exception\GoogleOAuthException;
+use Stijnhau\GoogleAuthBundle\Exception\GoogleSignUpRequiredException;
 use Stijnhau\GoogleAuthBundle\OAuth\GoogleOAuthClientInterface;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -122,6 +123,8 @@ final readonly class GoogleAuthController
             $user = $this->linker->signIn($googleUser, $request);
         } catch (GoogleAccountException $exception) {
             return $this->fail($request, $exception->getMessage(), $back);
+        } catch (GoogleSignUpRequiredException $signUp) {
+            return $signUp->response;
         }
 
         try {

@@ -6,3 +6,4 @@ stijnhau_google_auth:
     must_be_logged_in: Je moet ingelogd zijn om een Google-account te koppelen.
     already_linked_elsewhere: Dat Google-account is al gekoppeld aan een ander account.
     email_linked_to_other_google_account: Het account met dit e-mailadres is al gekoppeld aan een ander Google-account.
+    email_in_use: "Er bestaat al een account met dit e-mailadres. Log in met je wachtwoord en koppel daarna je Google-account via je instellingen."

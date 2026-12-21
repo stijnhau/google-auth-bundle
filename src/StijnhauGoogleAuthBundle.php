@@ -27,6 +27,7 @@ use function Symfony\Component\DependencyInjection\Loader\Configurator\service_c
  *     authenticator: ~                 # passed to Security::login(); needed when the firewall has several
  *     require_verified_email: true     # refuse a Google account whose address Google hasn't verified
  *     email_trust: verified            # or strict: which addresses may match (and so link) an existing account
+ *     link_by_email: true              # false: refuse, rather than link, an existing account with that address
  *     login_route: app_login           # where a failed sign-in lands
  *     target_route: ~                  # after signing in, when the authenticator gives no response; default /
  *     link_target_route: ~             # after linking (and its failures); default target_route
@@ -50,6 +51,7 @@ final class StijnhauGoogleAuthBundle extends AbstractBundle
                     ->values([GoogleAccountLinker::TRUST_VERIFIED, GoogleAccountLinker::TRUST_STRICT])
                     ->defaultValue(GoogleAccountLinker::TRUST_VERIFIED)
                 ->end()
+                ->booleanNode('link_by_email')->defaultTrue()->end()
                 ->scalarNode('login_route')->defaultValue('app_login')->cannotBeEmpty()->end()
                 ->scalarNode('target_route')->defaultNull()->end()
                 ->scalarNode('link_target_route')->defaultNull()->end()
@@ -75,7 +77,7 @@ final class StijnhauGoogleAuthBundle extends AbstractBundle
         $services->alias(GoogleOAuthClientInterface::class, GoogleOAuthClient::class);
 
         $services->set(GoogleAccountLinker::class)
-            ->args([service(GoogleAccountProviderInterface::class), $config['email_trust']])
+            ->args([service(GoogleAccountProviderInterface::class), $config['email_trust'], $config['link_by_email']])
             ->public();
 
         // Not autoconfigured: that would put it on an app's routing.controllers import.

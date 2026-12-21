@@ -6,6 +6,7 @@ namespace Stijnhau\GoogleAuthBundle\Tests;
 
 use Stijnhau\GoogleAuthBundle\Account\GoogleAccountLinker;
 use Stijnhau\GoogleAuthBundle\Account\LinkReason;
+use Stijnhau\GoogleAuthBundle\Exception\GoogleAccountException;
 use Stijnhau\GoogleAuthBundle\OAuth\GoogleUser;
 use Stijnhau\GoogleAuthBundle\Test\FakeGoogleOAuthClient;
 use Stijnhau\GoogleAuthBundle\Tests\App\TestKernel;
@@ -237,6 +238,38 @@ final class GoogleAuthTest extends WebTestCase
 
         $user = $linker->signIn(new GoogleUser('sub-kim', 'kim@gmail.com', false), new Request());
         self::assertSame('kim@gmail.com', $user->getUserIdentifier());
+    }
+
+    public function testTheAppCanAskForMoreBeforeCreatingTheAccount(): void
+    {
+        $this->users->signUpStep = true;
+        $this->google->nextUser = new GoogleUser('sub-pending', 'pending@example.com', true);
+
+        $this->google->completeFlow($this->client, '/login/google');
+
+        self::assertResponseRedirects('/sign-up');
+        self::assertSame('sub-pending', $this->client->getRequest()->getSession()->get('pending_google_id'));
+        self::assertSame([], $this->users->users);
+    }
+
+    public function testWithoutLinkByEmailAnAccountWithTheSameAddressIsRefused(): void
+    {
+        $this->users->add(new User('lena@example.com'));
+        $linker = new GoogleAccountLinker($this->users, linkByEmail: false);
+
+        try {
+            $linker->signIn(new GoogleUser('sub-lena', 'Lena@example.com', true), new Request());
+            self::fail('Expected the sign-in to be refused.');
+        } catch (GoogleAccountException $e) {
+            self::assertSame(GoogleAccountException::EMAIL_IN_USE, $e->getMessage());
+        }
+
+        self::assertNull($this->users->users['lena@example.com']->googleId);
+        self::assertCount(1, $this->users->users);
+        self::assertSame(
+            'An account with this email address already exists. Log in with your password, then link your Google account from your settings.',
+            self::getContainer()->get('translator')->trans(GoogleAccountException::EMAIL_IN_USE, [], 'StijnhauGoogleAuthBundle'),
+        );
     }
 
     public function testTheMessagesComeInEnglishDutchAndFrench(): void

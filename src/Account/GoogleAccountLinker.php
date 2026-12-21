@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Stijnhau\GoogleAuthBundle\Account;
 
 use Stijnhau\GoogleAuthBundle\Exception\GoogleAccountException;
+use Stijnhau\GoogleAuthBundle\Exception\GoogleSignUpRequiredException;
 use Stijnhau\GoogleAuthBundle\OAuth\GoogleUser;
 use Symfony\Component\HttpFoundation\Request;
 
@@ -22,6 +23,7 @@ final readonly class GoogleAccountLinker
     public function __construct(
         private GoogleAccountProviderInterface $provider,
         private string $emailTrust = self::TRUST_VERIFIED,
+        private bool $linkByEmail = true,
     ) {
         if (!\in_array($emailTrust, [self::TRUST_VERIFIED, self::TRUST_STRICT], true)) {
             throw new \InvalidArgumentException(\sprintf('Unknown email trust "%s".', $emailTrust));
@@ -31,9 +33,12 @@ final readonly class GoogleAccountLinker
     /**
      * "Sign in with Google": the account already linked to this Google
      * identity, else the unlinked account with its (trusted) email address,
-     * now linked, else a new account.
+     * now linked, else a new account. With link_by_email off, an account with
+     * that address is refused instead: its owner signs in as usual and links
+     * Google from there.
      *
-     * @throws GoogleAccountException if the account with that email address is linked to a different Google account
+     * @throws GoogleAccountException        if an account with that email address can't be used
+     * @throws GoogleSignUpRequiredException from the provider, if the app asks for more before it creates the account
      */
     public function signIn(GoogleUser $googleUser, Request $request): GoogleAccountUserInterface
     {
@@ -46,6 +51,10 @@ final readonly class GoogleAccountLinker
         $byEmail = null !== $email ? $this->provider->findByEmail($email) : null;
         if (null === $byEmail) {
             return $this->provider->createAccount($googleUser, $email, $request);
+        }
+
+        if (!$this->linkByEmail) {
+            throw GoogleAccountException::emailInUse();
         }
 
         // An address can be reassigned at Google: a new identity claiming

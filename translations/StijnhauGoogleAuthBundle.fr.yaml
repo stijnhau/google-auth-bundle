@@ -6,3 +6,4 @@ stijnhau_google_auth:
     must_be_logged_in: Vous devez être connecté pour lier un compte Google.
     already_linked_elsewhere: Ce compte Google est déjà lié à un autre compte.
     email_linked_to_other_google_account: Le compte avec cette adresse e-mail est déjà lié à un autre compte Google.
+    email_in_use: "Un compte existe déjà avec cette adresse e-mail. Connectez-vous avec votre mot de passe, puis liez votre compte Google depuis vos paramètres."

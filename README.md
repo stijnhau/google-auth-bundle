@@ -49,6 +49,7 @@ stijnhau_google_auth:
     authenticator: form_login     # for Security::login(), when the firewall has several
     require_verified_email: true  # refuse Google accounts with an unverified address
     email_trust: verified         # or strict: gmail.com, or verified with a Workspace domain
+    link_by_email: true           # false: refuse an existing account with that address instead of linking it
     login_route: app_login        # where a failed sign-in lands
     target_route: ~               # after sign-in, if the authenticator gives no response
     link_target_route: ~          # after linking; default target_route
@@ -73,6 +74,11 @@ final class GoogleAccounts implements GoogleAccountProviderInterface
 address: an app whose sign-ups don't prove the address may want to drop the
 password and other credentials set up before Google did.
 `LinkReason::Explicit` means the signed-in user asked for it.
+
+To ask for more before an account exists (a username, say), `createAccount()`
+throws `GoogleSignUpRequiredException` with the response to send, e.g. a
+redirect to a form. The app keeps the `GoogleUser` (in the session, say),
+creates the account when the form is done and signs in with `Security::login()`.
 
 Flash messages (`error`, `success`) are translated in the
 `StijnhauGoogleAuthBundle` domain (en, nl, fr); an app can override them in

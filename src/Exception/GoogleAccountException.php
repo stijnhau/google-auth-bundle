@@ -16,9 +16,17 @@ final class GoogleAccountException extends \RuntimeException
     /** Signing in: the account with this email address is linked to a different Google account. */
     public const string EMAIL_LINKED_TO_OTHER_GOOGLE_ACCOUNT = 'stijnhau_google_auth.email_linked_to_other_google_account';
 
+    /** Signing in: an account already uses this email address, and link_by_email is off. */
+    public const string EMAIL_IN_USE = 'stijnhau_google_auth.email_in_use';
+
     public static function alreadyLinkedElsewhere(): self
     {
         return new self(self::ALREADY_LINKED_ELSEWHERE);
+    }
+
+    public static function emailInUse(): self
+    {
+        return new self(self::EMAIL_IN_USE);
     }
 
     public static function emailLinkedToOtherGoogleAccount(): self

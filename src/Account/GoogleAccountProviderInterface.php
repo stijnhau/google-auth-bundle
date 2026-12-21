@@ -24,7 +24,8 @@ interface GoogleAccountProviderInterface
     public function link(GoogleAccountUserInterface $user, GoogleUser $googleUser, LinkReason $reason): void;
 
     /**
-     * A first "Sign in with Google": create, link and save a new account.
+     * A first "Sign in with Google": create, link and save a new account, or
+     * throw GoogleSignUpRequiredException to ask the user for more first.
      *
      * @param string|null $trustedEmail $googleUser->email if it can be trusted
      *                                  (see the bundle's email_trust option), null if not:

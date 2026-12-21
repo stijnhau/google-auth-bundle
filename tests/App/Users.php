@@ -7,7 +7,9 @@ namespace Stijnhau\GoogleAuthBundle\Tests\App;
 use Stijnhau\GoogleAuthBundle\Account\GoogleAccountProviderInterface;
 use Stijnhau\GoogleAuthBundle\Account\GoogleAccountUserInterface;
 use Stijnhau\GoogleAuthBundle\Account\LinkReason;
+use Stijnhau\GoogleAuthBundle\Exception\GoogleSignUpRequiredException;
 use Stijnhau\GoogleAuthBundle\OAuth\GoogleUser;
+use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Security\Core\Exception\LockedException;
 use Symfony\Component\Security\Core\Exception\UserNotFoundException;
@@ -26,6 +28,9 @@ final class Users implements GoogleAccountProviderInterface, UserProviderInterfa
 
     /** @var list<array{string, string, LinkReason}> */
     public array $links = [];
+
+    /** Ask for more (a username, say) before creating an account. */
+    public bool $signUpStep = false;
 
     public function add(User $user): User
     {
@@ -58,6 +63,12 @@ final class Users implements GoogleAccountProviderInterface, UserProviderInterfa
 
     public function createAccount(GoogleUser $googleUser, ?string $trustedEmail, Request $request): GoogleAccountUserInterface
     {
+        if ($this->signUpStep) {
+            $request->getSession()->set('pending_google_id', $googleUser->id);
+
+            throw new GoogleSignUpRequiredException(new RedirectResponse('/sign-up'));
+        }
+
         return $this->add(new User($trustedEmail ?? $googleUser->id.'@google.invalid', $googleUser->id));
     }
 
